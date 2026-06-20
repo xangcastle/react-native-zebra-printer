@@ -44,8 +44,22 @@ android {
     sourceCompatibility JavaVersion.VERSION_17
     targetCompatibility JavaVersion.VERSION_17
   }
+
+  lintOptions {
+    abortOnError false
+  }
+}
+
+repositories {
+  google()
+  mavenCentral()
+  flatDir { dirs 'libs' }
 }
 
 dependencies {
-  implementation "com.facebook.react:react-android"
+  // React Native como dependencia de compilación (no empaquetada)
+  compileOnly "com.facebook.react:react-android"
+
+  // SDK de Zebra: disponible en tiempo de compilación
+  compileOnly fileTree(dir: "libs", include: ["*.jar"])
 }

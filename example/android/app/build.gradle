@@ -111,6 +111,9 @@ dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
 
+    // SDK de Zebra: debe estar disponible en runtime de la app
+    implementation files("../../../android/libs/ZSDK_ANDROID_API.jar")
+
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")
     } else {
